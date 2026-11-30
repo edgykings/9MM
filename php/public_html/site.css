@@ -379,3 +379,16 @@ html.bm-open,html.bm-open body{overflow:hidden}
 
 footer .disc p{margin:0 0 8px}
 footer .copy{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(28,58,80,.12);font-size:12px;opacity:.85}
+
+/* "View more" dropdowns (amenities, connectivity, nearby places) */
+details.more{margin-top:6px}
+details.more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#B48B2A;padding:6px 0}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+details.more[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+details.more>summary:hover{color:#8C6A1E}
+details.more ul{margin:4px 0 0}
+details.more table{width:100%;margin-top:4px}
+.amen-icons{grid-template-columns:repeat(5,1fr)}
+@media (max-width:760px){.amen-icons{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.amen-icons{grid-template-columns:repeat(2,1fr)}}

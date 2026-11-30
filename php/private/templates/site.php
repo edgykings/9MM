@@ -13,20 +13,17 @@ $near = [
   ['A', 'Access to social infrastructure', 'Near to entertainment, business & leisure.', 'Premier schools, multi-specialty hospitals, your daily market and banks, all within reach in a greener, fast-emerging neighbourhood.'],
   ['R', 'Right-sized community', 'Near to a community that feels like one.', 'Just 127 residences means fewer people sharing more: the pool, the club, the gardens. Familiar faces replace anonymous crowds.'],
 ];
-$amen = [
-  'Games & sports' => ['Fitness studio', 'Multipurpose court', 'Table tennis', 'Jogging track', 'Kids’ play area', 'Yoga lawn', 'Acupressure walkway', 'Pool table', 'Chess, carrom & darts', 'Foosball', 'Air hockey', 'Toddlers’ playroom', 'Arcade gaming zone'],
-  'Facilities & amenities' => ['Swimming pool with speakers', 'Banquet hall', 'Kids’ pool', 'Party lawn', 'Festival zone', 'Flower & vertical garden', 'Manicured garden', 'Pet-friendly zone', 'BBQ zone', 'Mandir at rooftop', 'Senior citizens’ zone', 'Adda zone', 'Feature wall', 'Outdoor seating', 'Sunken seating'],
-  'Infrastructure' => ['Reception lobby', 'CCTV surveillance', 'Intercom', 'Solar panels', 'Water treatment plant', 'Rainwater harvesting', 'Recycled water for gardening & flushing', 'Boundary plantation', 'Wheelchair access ramp', 'Boom barrier at entry', 'Fire door at fire-escape staircase', 'Solar-powered lights in common areas', 'High-speed elevators up to roof', 'Wastewater recycling', 'Sewage treatment plant'],
+$amen = [ // ordered by what buyers use and ask for most; the first 5 of each show, the rest sit in a dropdown
+  'Games & sports' => ['Fitness studio', 'Kids’ play area', 'Jogging track', 'Yoga lawn', 'Multipurpose court', 'Table tennis', 'Pool table', 'Chess, carrom & darts', 'Toddlers’ playroom', 'Arcade gaming zone', 'Foosball', 'Air hockey', 'Acupressure walkway'],
+  'Facilities & amenities' => ['Swimming pool with speakers', 'Banquet hall', 'Kids’ pool', 'Party lawn', 'Manicured garden', 'Senior citizens’ zone', 'Pet-friendly zone', 'BBQ zone', 'Mandir at rooftop', 'Adda zone', 'Flower & vertical garden', 'Festival zone', 'Outdoor seating', 'Sunken seating', 'Feature wall'],
+  'Infrastructure' => ['CCTV surveillance', 'High-speed elevators up to roof', 'Boom barrier at entry', 'Intercom', 'Reception lobby', 'Solar-powered lights in common areas', 'Solar panels', 'Water treatment plant', 'Sewage treatment plant', 'Wastewater recycling', 'Rainwater harvesting', 'Recycled water for gardening & flushing', 'Wheelchair access ramp', 'Fire door at fire-escape staircase', 'Boundary plantation'],
 ];
-$amenIcons = [
+$amenIcons = [ // the 5 most-used amenities
   ['Swimming pool', '<path d="M6 34c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2"/><path d="M6 41c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2"/><path d="M16 28V12a4 4 0 0 1 8 0M30 28V12a4 4 0 0 1 8 0M16 18h14M16 24h14"/>'],
   ['Fitness studio', '<path d="M8 20v8M13 16v16M35 16v16M40 20v8M13 24h22"/>'],
-  ['Banquet hall', '<path d="M18 8h12l-1 10a5 5 0 0 1-10 0L18 8Z"/><path d="M24 23v14M17 40h14"/>'],
   ['Kids’ play area', '<circle cx="15" cy="12" r="4"/><path d="M15 16v10l-5 12M15 26l5 12M8 22h14"/><path d="M30 40V18l10 22M30 18h6"/>'],
+  ['Banquet hall', '<path d="M18 8h12l-1 10a5 5 0 0 1-10 0L18 8Z"/><path d="M24 23v14M17 40h14"/>'],
   ['Jogging track', '<circle cx="29" cy="9" r="4"/><path d="M14 40l6-10 6 4 2-12-8 2-5 6M28 22l6 6 6-2"/>'],
-  ['Yoga lawn', '<circle cx="24" cy="10" r="4"/><path d="M24 14v12M12 24l12 2 12-2M14 38c4-5 7-8 10-8s6 3 10 8"/>'],
-  ['Lifestyle club', '<path d="M6 40h36M10 40V20l14-10 14 10v20M20 40V28h8v12"/>'],
-  ['CCTV & security', '<path d="M24 6l14 5v10c0 10-6 17-14 21-8-4-14-11-14-21V11l14-5Z"/><path d="M18 24l4 4 8-8"/>'],
 ];
 $conn = [['Joka Metro', '0.7'], ['Thakurpukur Metro', '2.4'], ['Behala Chowrasta', '6.3'], ['Taratala Crossing / Metro', '7.3'], ['Majerhat', '8.6'], ['Tollygunge Metro', '8.6'], ['Alipore', '10.0'], ['Park Street', '13.8'], ['BBD Bag', '15.7'], ['Sealdah Station', '17.5'], ['Howrah Station', '18.9'], ['Salt Lake', '22.7'], ['New Town (Biswa Bangla Gate)', '29.4'], ['Airport', '32.0']];
 $nearby = [
@@ -160,14 +157,13 @@ $planLabel = function (array $p): string {
 <ul class="amen-icons" aria-label="Signature amenities">
 <?php foreach ($amenIcons as [$label, $svg]): ?><li><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#B48B2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><?= $svg ?></svg><span><?= e($label) ?></span></li><?php endforeach; ?>
 </ul>
-<?php if ($s['show_todo_tags']): ?><p style="margin:-24px 0 40px"><?= $todo('ICON LIST: final amenities to feature, from Realmark') ?></p><?php endif; ?>
 <div class="grid photos">
 <figure><?= ai('<img src="/assets/pool.jpg" alt="Swimming pool" loading="lazy">') ?><figcaption>Swimming pool</figcaption></figure>
 <figure><?= ai('<img src="/assets/gym.jpg" alt="Fitness studio" loading="lazy">') ?><figcaption>Fitness studio</figcaption></figure>
 <figure><?= ai('<img src="/assets/lawn.jpg" alt="Landscaped lawn" loading="lazy">') ?><figcaption>Festival lawn</figcaption></figure>
 <figure><?= ai('<img src="/assets/banquet.jpg" alt="Banquet setting" loading="lazy">') ?><figcaption>Banquet</figcaption></figure>
 </div>
-<div class="grid lists"><?php foreach ($amen as $h => $items): ?><div><h3><?= e($h) ?></h3><ul><?php foreach ($items as $i): ?><li><?= e($i) ?></li><?php endforeach; ?></ul></div><?php endforeach; ?></div>
+<div class="grid lists"><?php foreach ($amen as $h => $items): $top = array_slice($items, 0, 5); $more = array_slice($items, 5); ?><div><h3><?= e($h) ?></h3><ul><?php foreach ($top as $i): ?><li><?= e($i) ?></li><?php endforeach; ?></ul><?php if ($more): ?><details class="more"><summary>View <?= count($more) ?> more</summary><ul><?php foreach ($more as $i): ?><li><?= e($i) ?></li><?php endforeach; ?></ul></details><?php endif; ?></div><?php endforeach; ?></div>
 <p class="small" style="margin:24px 0 0">Images are artist's impressions.</p>
 </div></section>
 
@@ -212,11 +208,15 @@ $planLabel = function (array $p): string {
 <p class="lead" style="margin-bottom:48px"><?= e($c['site_address']) ?>, 150 metres from Diamond Harbour Road.</p>
 <div class="loc">
 <div class="table"><h3 style="margin:0 0 12px;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1C3A50">Connectivity</h3>
+<?php usort($conn, fn($a, $b) => (float)$a[1] <=> (float)$b[1]); $connTop = array_slice($conn, 0, 5); $connMore = array_slice($conn, 5); ?>
 <table><thead><tr><th scope="col">Destination</th><th scope="col">km</th></tr></thead><tbody>
-<?php foreach ($conn as [$p, $k]): ?><tr><td><?= e($p) ?></td><td><?= $k ?></td></tr><?php endforeach; ?>
-</tbody></table></div>
+<?php foreach ($connTop as [$p, $k]): ?><tr><td><?= e($p) ?></td><td><?= $k ?></td></tr><?php endforeach; ?>
+</tbody></table>
+<?php if ($connMore): ?><details class="more"><summary>View <?= count($connMore) ?> more destinations</summary><table><tbody>
+<?php foreach ($connMore as [$p, $k]): ?><tr><td><?= e($p) ?></td><td><?= $k ?></td></tr><?php endforeach; ?>
+</tbody></table></details><?php endif; ?></div>
 <div class="near-lists">
-<?php foreach ($nearby as $h => $rows): ?><div><h3><?= e($h) ?></h3><?php foreach ($rows as [$p, $k]): ?><div class="row"><span><?= e($p) ?></span><span><?= $k ?> km</span></div><?php endforeach; ?></div><?php endforeach; ?>
+<?php foreach ($nearby as $h => $rows): usort($rows, fn($a, $b) => (float)$a[1] <=> (float)$b[1]); $nTop = array_slice($rows, 0, 2); $nMore = array_slice($rows, 2); ?><div><h3><?= e($h) ?></h3><?php foreach ($nTop as [$p, $k]): ?><div class="row"><span><?= e($p) ?></span><span><?= $k ?> km</span></div><?php endforeach; ?><?php if ($nMore): ?><details class="more"><summary><?= count($nMore) ?> more</summary><?php foreach ($nMore as [$p, $k]): ?><div class="row"><span><?= e($p) ?></span><span><?= $k ?> km</span></div><?php endforeach; ?></details><?php endif; ?></div><?php endforeach; ?>
 <span class="aiw" style="grid-column:1/-1"><img src="/assets/aerial.jpg" alt="Aerial view of 9 Minnutes among greenery near the Metro" loading="lazy" style="width:100%;aspect-ratio:21/9;object-fit:cover;display:block"></span>
 </div>
 </div>
