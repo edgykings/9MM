@@ -113,6 +113,7 @@ function default_settings(): array {
         'show_prices' => false,
         'banner_on' => false,
         'form_paused' => false,
+        'reviews_on' => false,      // Customer reviews section (hidden until Realmark has review videos)
         'ai_labels' => false,       // "Artist's impression" tag on every image (off: one note in the gallery and footer instead)
         'show_todo_tags' => true,   // yellow [ADD]/[CONFIRM] tags for missing content
         'sold_out' => ['ESSENTIAL' => false, 'SMART' => false, 'PREMIUM' => false, 'SIGNATURE' => false],
