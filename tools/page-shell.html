@@ -10,17 +10,15 @@
 <meta property="og:image" content="/assets/hero.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="/assets/logo-9minnutes.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&amp;family=Geologica:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/hero.jpg">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/hero.jpg" fetchpriority="high">
 <!-- TRACKING: paste the Google Tag Manager <head> snippet here (Meta Pixel and Google Ads tags go inside GTM). -->
 <style>
 body{margin:0;background:#FFFFFF;color:#2E3133;font-family:'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#1C3A50}a:hover{color:#B48B2A}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-section[id]{scroll-margin-top:72px}
 .hero{background-image:linear-gradient(90deg,rgba(28,58,80,.92) 0%,rgba(28,58,80,.70) 38%,rgba(28,58,80,0) 70%),url(/assets/hero.jpg);background-size:cover;background-position:center}
 .metro{background-image:linear-gradient(180deg,rgba(28,58,80,.97),rgba(28,58,80,.92)),url(/assets/citymap.jpg);background-size:cover}
 input,select{font:inherit}
@@ -29,6 +27,36 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 button[disabled]{opacity:.6;cursor:wait}
 @media (max-width:640px){header nav a:not(:last-child){display:none}.hero{background-image:linear-gradient(180deg,rgba(28,58,80,.55) 0%,rgba(28,58,80,.92) 60%),url(/assets/hero.jpg)}}
+:root{--ease:cubic-bezier(.22,1,.36,1);--t:200ms;--header-h:72px}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:200 700;font-display:swap;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/geologica-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid #E4DCD8;transition:background-color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+header.is-scrolled{background:#fff;box-shadow:0 8px 22px rgba(28,58,80,.07)}
+section[id]{scroll-margin-top:var(--header-h)}
+a{transition:color var(--t) var(--ease),opacity var(--t) var(--ease)}
+a[href^="tel"]:hover,a[href^="mailto"]:hover{opacity:.82}
+.pill{transition:transform var(--t) var(--ease),filter var(--t) var(--ease),opacity var(--t) var(--ease);-webkit-tap-highlight-color:transparent}
+.pill:active{transform:translateY(0);filter:brightness(.97)}
+.pill:disabled,.pill:disabled:hover{transform:none;filter:none}
+.card{transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.reveal>div{opacity:0;transform:translate3d(0,16px,0)}
+.reveal.arm>div{transition:opacity .64s var(--ease),transform .64s var(--ease)}
+.reveal.in>div{opacity:1;transform:none}
+#lead-form,#lead-thanks{transition:opacity .28s var(--ease),transform .28s var(--ease)}
+#lead-form.is-out{opacity:0;transform:translate3d(0,8px,0)}
+#lead-thanks:not(.is-in){opacity:0;transform:translate3d(0,8px,0)}
+#lead-thanks.is-in{opacity:1;transform:none}
+@media (hover:hover){
+.pill:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(28,58,80,.08)}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+header,.pill,.card,#lead-form,#lead-thanks,.reveal{transition:none}
+.pill:hover,.pill:active,.card:hover{transform:none;filter:none}
+.reveal>div{opacity:1;transform:none;transition:none}
+}
+@media print{.reveal>div{opacity:1;transform:none}}
 </style>
 </head>
 <body>

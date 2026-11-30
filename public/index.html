@@ -10,17 +10,15 @@
 <meta property="og:image" content="/assets/hero.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="/assets/logo-9minnutes.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&amp;family=Geologica:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/hero.jpg">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/hero.jpg" fetchpriority="high">
 <!-- TRACKING: paste the Google Tag Manager <head> snippet here (Meta Pixel and Google Ads tags go inside GTM). -->
 <style>
 body{margin:0;background:#FFFFFF;color:#2E3133;font-family:'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#1C3A50}a:hover{color:#B48B2A}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-section[id]{scroll-margin-top:72px}
 .hero{background-image:linear-gradient(90deg,rgba(28,58,80,.92) 0%,rgba(28,58,80,.70) 38%,rgba(28,58,80,0) 70%),url(/assets/hero.jpg);background-size:cover;background-position:center}
 .metro{background-image:linear-gradient(180deg,rgba(28,58,80,.97),rgba(28,58,80,.92)),url(/assets/citymap.jpg);background-size:cover}
 input,select{font:inherit}
@@ -29,6 +27,36 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 button[disabled]{opacity:.6;cursor:wait}
 @media (max-width:640px){header nav a:not(:last-child){display:none}.hero{background-image:linear-gradient(180deg,rgba(28,58,80,.55) 0%,rgba(28,58,80,.92) 60%),url(/assets/hero.jpg)}}
+:root{--ease:cubic-bezier(.22,1,.36,1);--t:200ms;--header-h:72px}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:200 700;font-display:swap;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/geologica-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid #E4DCD8;transition:background-color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+header.is-scrolled{background:#fff;box-shadow:0 8px 22px rgba(28,58,80,.07)}
+section[id]{scroll-margin-top:var(--header-h)}
+a{transition:color var(--t) var(--ease),opacity var(--t) var(--ease)}
+a[href^="tel"]:hover,a[href^="mailto"]:hover{opacity:.82}
+.pill{transition:transform var(--t) var(--ease),filter var(--t) var(--ease),opacity var(--t) var(--ease);-webkit-tap-highlight-color:transparent}
+.pill:active{transform:translateY(0);filter:brightness(.97)}
+.pill:disabled,.pill:disabled:hover{transform:none;filter:none}
+.card{transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.reveal>div{opacity:0;transform:translate3d(0,16px,0)}
+.reveal.arm>div{transition:opacity .64s var(--ease),transform .64s var(--ease)}
+.reveal.in>div{opacity:1;transform:none}
+#lead-form,#lead-thanks{transition:opacity .28s var(--ease),transform .28s var(--ease)}
+#lead-form.is-out{opacity:0;transform:translate3d(0,8px,0)}
+#lead-thanks:not(.is-in){opacity:0;transform:translate3d(0,8px,0)}
+#lead-thanks.is-in{opacity:1;transform:none}
+@media (hover:hover){
+.pill:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(28,58,80,.08)}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+header,.pill,.card,#lead-form,#lead-thanks,.reveal{transition:none}
+.pill:hover,.pill:active,.card:hover{transform:none;filter:none}
+.reveal>div{opacity:1;transform:none;transition:none}
+}
+@media print{.reveal>div{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -36,15 +64,15 @@ button[disabled]{opacity:.6;cursor:wait}
 <div style="width:100%;min-width:0">
 
 <!-- NAV -->
-<header style="position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid #E4DCD8">
+<header>
 <div style="max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px">
-<a href="#top" aria-label="9 Minnutes home"><img src="assets/logo-9minnutes.svg" alt="9 Minnutes" style="height:34px;display:block"></a>
+<a href="#top" aria-label="9 Minnutes home"><img src="assets/logo-9minnutes.svg" alt="9 Minnutes" width="294" height="72" style="height:34px;width:auto;display:block"></a>
 <nav aria-label="Sections" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:15px;font-weight:400">
 <a href="#near" style="text-decoration:none">NEAR</a>
 <a href="#residences" style="text-decoration:none">Residences</a>
 <a href="#amenities" style="text-decoration:none">Amenities</a>
 <a href="#location" style="text-decoration:none">Location</a>
-<a href="#register" style="text-decoration:none;background:#1C3A50;color:#FFFFFF;padding:12px 22px;border-radius:999px;font-weight:500">Register interest</a>
+<a href="#register" class="pill" style="text-decoration:none;background:#1C3A50;color:#FFFFFF;padding:12px 22px;border-radius:999px;font-weight:500">Register interest</a>
 </nav>
 </div>
 </header>
@@ -56,8 +84,8 @@ button[disabled]{opacity:.6;cursor:wait}
 <h1 style="margin:0;font-weight:200;font-size:clamp(56px,8vw,112px);line-height:.98;letter-spacing:-.02em">the<br>walkable<br>address</h1>
 <p style="margin:28px 0 0;max-width:520px;font-size:20px;font-weight:300;line-height:1.5">2, 3 &amp; 4 BHK residences on Hanspukur Green Park Road, a 9-minute walk from Joka Metro.</p>
 <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:14px">
-<a href="#register" style="text-decoration:none;background:#B48B2A;color:#FFFFFF;padding:16px 30px;border-radius:999px;font-size:17px;font-weight:500">Register for launch priority</a>
-<a href="#near" style="text-decoration:none;border:1px solid rgba(255,255,255,.7);color:#FFFFFF;padding:16px 30px;border-radius:999px;font-size:17px;font-weight:400">Explore the project</a>
+<a href="#register" class="pill" style="text-decoration:none;background:#B48B2A;color:#FFFFFF;padding:16px 30px;border-radius:999px;font-size:17px;font-weight:500">Register for launch priority</a>
+<a href="#near" class="pill" style="text-decoration:none;border:1px solid rgba(255,255,255,.7);color:#FFFFFF;padding:16px 30px;border-radius:999px;font-size:17px;font-weight:400">Explore the project</a>
 </div>
 <p style="margin:28px 0 0;font-size:12px;color:rgba(255,255,255,.75)">Artist's impression.</p>
 </div>
@@ -84,25 +112,25 @@ button[disabled]{opacity:.6;cursor:wait}
 <p style="flex:1 1 380px;margin:0;font-size:20px;font-weight:300;line-height:1.55;color:#2E3133">Not simply because the Metro is near. But because everything that matters is. NEAR isn't about distance. It's about removing distance from what matters.</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
-<div style="background:#FFFFFF;padding:32px 28px 36px">
+<div class="card" style="background:#FFFFFF;padding:32px 28px 36px">
 <div style="width:72px;height:72px;background:#C4B4A4;color:#FFFFFF;font-size:44px;font-weight:600;display:flex;align-items:center;justify-content:center">N</div>
 <h3 style="margin:24px 0 8px;font-size:20px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#1C3A50">No more commute anxiety</h3>
 <p style="margin:0 0 12px;font-size:16px;color:#6B5E52">Near to where you need to be.</p>
 <p style="margin:0;font-size:16px;font-weight:300;line-height:1.6">A 9-minute walk to Joka Metro means your day begins with certainty, not calculations. No searching for an auto. Just walk, board and go.</p>
 </div>
-<div style="background:#FFFFFF;padding:32px 28px 36px">
+<div class="card" style="background:#FFFFFF;padding:32px 28px 36px">
 <div style="width:72px;height:72px;background:#C4B4A4;color:#FFFFFF;font-size:44px;font-weight:600;display:flex;align-items:center;justify-content:center">E</div>
 <h3 style="margin:24px 0 8px;font-size:20px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#1C3A50">Every life stage, one address</h3>
 <p style="margin:0 0 12px;font-size:16px;color:#6B5E52">Near to every chapter of life.</p>
 <p style="margin:0;font-size:16px;font-weight:300;line-height:1.6">Whether you're buying your first home, raising a growing family or looking for more space, there's a 2, 3 or 4 BHK that's right for this stage of life.</p>
 </div>
-<div style="background:#FFFFFF;padding:32px 28px 36px">
+<div class="card" style="background:#FFFFFF;padding:32px 28px 36px">
 <div style="width:72px;height:72px;background:#C4B4A4;color:#FFFFFF;font-size:44px;font-weight:600;display:flex;align-items:center;justify-content:center">A</div>
 <h3 style="margin:24px 0 8px;font-size:20px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#1C3A50">Access to social infrastructure</h3>
 <p style="margin:0 0 12px;font-size:16px;color:#6B5E52">Near to entertainment, business &amp; leisure.</p>
 <p style="margin:0;font-size:16px;font-weight:300;line-height:1.6">Premier schools, multi-specialty hospitals, your daily market and banks, all within reach in a greener, fast-emerging neighbourhood.</p>
 </div>
-<div style="background:#FFFFFF;padding:32px 28px 36px">
+<div class="card" style="background:#FFFFFF;padding:32px 28px 36px">
 <div style="width:72px;height:72px;background:#C4B4A4;color:#FFFFFF;font-size:44px;font-weight:600;display:flex;align-items:center;justify-content:center">R</div>
 <h3 style="margin:24px 0 8px;font-size:20px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#1C3A50">Right-sized community</h3>
 <p style="margin:0 0 12px;font-size:16px;color:#6B5E52">Near to a community that feels like one.</p>
@@ -139,7 +167,7 @@ button[disabled]{opacity:.6;cursor:wait}
 </div>
 <p style="margin:28px 0 0;font-size:13px;line-height:1.5;opacity:.85">Projected travel times on completion of the Joka–Esplanade Metro. <span style="background:#FFF3CD;color:#6A4700;padding:2px 6px">[CONFIRM wording with legal]</span></p>
 </div>
-<img src="assets/metro-tower.jpg" alt="Artist's impression of the 9 Minnutes tower beside the Joka Metro line" style="flex:1 1 440px;min-width:0;width:100%;max-width:620px;aspect-ratio:16/10;object-fit:cover;display:block">
+<img src="assets/metro-tower.jpg" alt="Artist's impression of the 9 Minnutes tower beside the Joka Metro line" width="1600" height="900" loading="lazy" decoding="async" style="flex:1 1 440px;min-width:0;width:100%;max-width:620px;aspect-ratio:16/10;object-fit:cover;display:block">
 </div>
 </section>
 
@@ -151,7 +179,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <p style="margin:0 0 56px;max-width:640px;font-size:18px;font-weight:300;line-height:1.6">Every residence, three sides open. <span style="background:#FFF3CD;color:#6A4700;padding:2px 6px;font-size:14px">[CONFIRM claim]</span></p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px">
 
-<div style="border:1px solid #E4DCD8;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
+<div class="card" style="border:1px solid #E4DCD8;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
 <div style="font-family:'Geologica',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8A6A1F">Essential</div>
 <div style="font-size:36px;font-weight:300;color:#1C3A50">2 BHK</div>
 <div style="font-size:16px;font-weight:300;line-height:1.5">Two well-planned bedrooms.</div>
@@ -160,7 +188,7 @@ button[disabled]{opacity:.6;cursor:wait}
 
 </div>
 
-<div style="border:1px solid #E4DCD8;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
+<div class="card" style="border:1px solid #E4DCD8;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
 <div style="font-family:'Geologica',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8A6A1F">Smart</div>
 <div style="font-size:36px;font-weight:300;color:#1C3A50">3 BHK</div>
 <div style="font-size:16px;font-weight:300;line-height:1.5">Two large bedrooms + one versatile room.</div>
@@ -169,7 +197,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <div style="background:#FFF3CD;color:#6A4700;padding:6px 8px;font-size:13px">[CONFIRM: plans label the third room &quot;Study&quot;]</div>
 </div>
 
-<div style="border:1px solid #E4DCD8;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
+<div class="card" style="border:1px solid #E4DCD8;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
 <div style="font-family:'Geologica',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8A6A1F">Premium</div>
 <div style="font-size:36px;font-weight:300;color:#1C3A50">3 BHK</div>
 <div style="font-size:16px;font-weight:300;line-height:1.5">Three well-proportioned bedrooms.</div>
@@ -178,7 +206,7 @@ button[disabled]{opacity:.6;cursor:wait}
 
 </div>
 
-<div style="border:1px solid #E4DCD8;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
+<div class="card" style="border:1px solid #E4DCD8;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
 <div style="font-family:'Geologica',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8A6A1F">Signature</div>
 <div style="font-size:36px;font-weight:300;color:#1C3A50">4 BHK</div>
 <div style="font-size:16px;font-weight:300;line-height:1.5">Four spacious bedrooms.</div>
@@ -196,7 +224,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <section style="background:#EBE3E0">
 <div style="max-width:1280px;margin:0 auto;padding:110px 24px;display:flex;flex-wrap:wrap-reverse;gap:56px;align-items:center">
 <figure style="flex:1 1 520px;min-width:0;margin:0">
-<img src="assets/terrace.jpg" alt="Artist's impression of a terrace apartment at sunset" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
+<img src="assets/terrace.jpg" alt="Artist's impression of a terrace apartment at sunset" width="1600" height="800" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
 <figcaption style="margin-top:8px;font-size:12px;color:#58595B">Artist's impression. <span style="background:#FFF3CD;color:#6A4700;padding:2px 6px">[REPLACE: image shows a larger terrace than the 64–79 sq. ft. on the plans]</span></figcaption>
 </figure>
 <div style="flex:1 1 360px;min-width:0">
@@ -218,10 +246,10 @@ button[disabled]{opacity:.6;cursor:wait}
 <p style="flex:1 1 380px;margin:0;font-size:18px;font-weight:300;line-height:1.6">A 16,400 sq. ft. lifestyle club, rooftop amenities and <span style="background:#FFF3CD;color:#6A4700;padding:2px 6px">[45 or 48 — CONFIRM]</span> facilities and amenities, shared by just 127 families.</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:56px">
-<figure style="margin:0"><img src="assets/pool.jpg" alt="Swimming pool" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><figcaption style="margin-top:8px;font-size:15px">Swimming pool</figcaption></figure>
-<figure style="margin:0"><img src="assets/gym.jpg" alt="Fitness studio" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><figcaption style="margin-top:8px;font-size:15px">Fitness studio</figcaption></figure>
-<figure style="margin:0"><img src="assets/lawn.jpg" alt="Landscaped lawn" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><figcaption style="margin-top:8px;font-size:15px">Festival lawn</figcaption></figure>
-<figure style="margin:0"><img src="assets/banquet.jpg" alt="Banquet setting" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><figcaption style="margin-top:8px;font-size:15px">Banquet</figcaption></figure>
+<figure style="margin:0"><img src="assets/pool.jpg" alt="Swimming pool" width="1283" height="855" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><figcaption style="margin-top:8px;font-size:15px">Swimming pool</figcaption></figure>
+<figure style="margin:0"><img src="assets/gym.jpg" alt="Fitness studio" width="1459" height="973" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><figcaption style="margin-top:8px;font-size:15px">Fitness studio</figcaption></figure>
+<figure style="margin:0"><img src="assets/lawn.jpg" alt="Landscaped lawn" width="1600" height="901" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><figcaption style="margin-top:8px;font-size:15px">Festival lawn</figcaption></figure>
+<figure style="margin:0"><img src="assets/banquet.jpg" alt="Banquet setting" width="1600" height="901" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><figcaption style="margin-top:8px;font-size:15px">Banquet</figcaption></figure>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px">
 
@@ -289,7 +317,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px;font-weight:300"><span>Axis Bank</span><span style="font-weight:400;white-space:nowrap">0.3 km</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px;font-weight:300"><span>SBI</span><span style="font-weight:400;white-space:nowrap">0.4 km</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px;font-weight:300"><span>HDFC Bank</span><span style="font-weight:400;white-space:nowrap">2.5 km</span></div>
 </div>
 
-<img src="assets/aerial.jpg" alt="Aerial artist's impression of 9 Minnutes among greenery near the Metro" style="grid-column:1/-1;width:100%;aspect-ratio:21/9;object-fit:cover;display:block">
+<img src="assets/aerial.jpg" alt="Aerial artist's impression of 9 Minnutes among greenery near the Metro" width="1600" height="901" loading="lazy" decoding="async" style="grid-column:1/-1;width:100%;aspect-ratio:21/9;object-fit:cover;display:block">
 </div>
 </div>
 </div>
@@ -313,7 +341,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
 <label style="grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:300;line-height:1.5"><input type="checkbox" name="consent" required style="width:20px;height:20px;margin:0;flex:none">I agree to be contacted by Realmark Realty about 9 Minnutes by call, SMS, WhatsApp and email.</label>
 <p id="form-error" role="alert" style="grid-column:1/-1;margin:0;color:#A32D2D;font-size:14px;min-height:1em"></p>
-<button type="submit" style="grid-column:1/-1;height:54px;border:0;border-radius:999px;background:#B48B2A;color:#FFFFFF;font:inherit;font-size:17px;font-weight:600;cursor:pointer">Register interest</button>
+<button type="submit" class="pill" style="grid-column:1/-1;height:54px;border:0;border-radius:999px;background:#B48B2A;color:#FFFFFF;font:inherit;font-size:17px;font-weight:600;cursor:pointer">Register interest</button>
 </form>
 <div id="lead-thanks" role="status" hidden style="padding:24px 0">
 <h3 style="margin:0 0 12px;font-size:28px;font-weight:400;color:#1C3A50">Thank you<span id="lead-name"></span>.</h3>
@@ -328,9 +356,9 @@ button[disabled]{opacity:.6;cursor:wait}
 <footer style="background:#F4F1EF;color:#58595B">
 <div style="max-width:1280px;margin:0 auto;padding:56px 24px 40px">
 <div style="display:flex;flex-wrap:wrap;gap:40px 64px;justify-content:space-between;padding-bottom:32px;border-bottom:1px solid #D9D0CB">
-<div style="flex:1 1 280px"><img src="assets/logo-9minnutes.svg" alt="9 Minnutes" style="height:38px;display:block;margin-bottom:12px"><div style="font-family:'Geologica',sans-serif;font-size:14px">Joka's most walkable address</div></div>
+<div style="flex:1 1 280px"><img src="assets/logo-9minnutes.svg" alt="9 Minnutes" width="294" height="72" loading="lazy" decoding="async" style="height:38px;width:auto;display:block;margin-bottom:12px"><div style="font-family:'Geologica',sans-serif;font-size:14px">Joka's most walkable address</div></div>
 <div style="flex:1 1 280px;font-size:14px;line-height:1.7"><strong style="color:#2E3133">Site office</strong><br>61, Hanspukur Green Park Road, Joka, Kolkata 700104<br>+91 98367 80001 · connect@realmarkrealty.in</div>
-<div style="flex:1 1 280px;font-size:14px;line-height:1.7"><img src="assets/logo-realmark.svg" alt="Realmark" style="height:30px;display:block;margin-bottom:10px"><strong style="color:#2E3133">A development by Realmark</strong><br>Happy Prestige Building, 3rd Floor, 82 Harish Mukherjee Road, Bhowanipore, Kolkata 700025<br>+91 33 3504 3333 · www.realmarkrealty.in</div>
+<div style="flex:1 1 280px;font-size:14px;line-height:1.7"><img src="assets/logo-realmark.svg" alt="Realmark" width="692" height="101" loading="lazy" decoding="async" style="height:30px;width:auto;display:block;margin-bottom:10px"><strong style="color:#2E3133">A development by Realmark</strong><br>Happy Prestige Building, 3rd Floor, 82 Harish Mukherjee Road, Bhowanipore, Kolkata 700025<br>+91 33 3504 3333 · www.realmarkrealty.in</div>
 </div>
 <p style="margin:24px 0 8px;font-size:13px">WBRERA No. <span style="background:#FFF3CD;color:#6A4700;padding:2px 6px">[ADD RERA REGISTRATION NUMBER]</span> · rera.wb.gov.in</p>
 <p style="margin:0;font-size:12px;line-height:1.6">Disclaimer: <span style="background:#FFF3CD;color:#6A4700;padding:2px 6px">[ADD LEGAL-APPROVED DISCLAIMER]</span> Images are artist's impressions. Specifications, areas and amenities are indicative and subject to change.</p>
