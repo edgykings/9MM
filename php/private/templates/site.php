@@ -30,7 +30,7 @@ $nearby = [
   'Education' => [['IIM Calcutta', '0.4'], ['Vivekananda Mission School', '1.1'], ['M.P. Birla Foundation H.S. School', '5.9'], ['Delhi Public School, Joka', '6.5']],
   'Healthcare' => [['Getwell Hospital', '0.3'], ['ESI Hospital', '0.7'], ['Kasturi Medical Centre', '1.3'], ['Bharat Sevashram Hospital', '1.3']],
   'Shopping & leisure' => [['More Supermarket', '0.5'], ['Acropolis Mall South', '0.6'], ['Reliance Trends', '2.2'], ['Swaminarayan Temple', '4.0']],
-  'Banking' => [['Axis Bank', '0.3'], ['SBI', '0.4'], ['HDFC Bank', '2.5']],
+  'Banking' => [['Axis Bank', '0.3'], ['State Bank of India', '0.4'], ['HDFC Bank', '2.5']],
 ];
 $specs = [
   'Walls' => ['Common areas: paint', 'Inside the home: POP finish', 'Exterior: paint'],
