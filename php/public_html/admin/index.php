@@ -406,7 +406,6 @@ if ($c['hero_video'] === '') $todos[] = ['Teaser video for the top of the page',
 if (!empty($s['reviews_on']) && !$c['reviews']) $todos[] = ['Customer review videos', 'media', '#reviews'];
 if (!$c['legacy']) $todos[] = ['Brand Legacy: previous projects', 'media', '#legacy'];
 if (!array_filter($c['social'])) $todos[] = ['Social media links', 'content', '#links'];
-if ($c['blog_url'] === '') $todos[] = ['Blog link', 'content', '#links'];
 if ($c['privacy_text'] === '') $todos[] = ['Privacy policy (from Legal)', 'content', '#legal'];
 if (!valid_gtm($s['tracking']['gtm_id']) && !valid_pixel($s['tracking']['meta_pixel_id'])) $todos[] = ['Ad tracking IDs', 'tracking', ''];
 
@@ -504,7 +503,7 @@ case 'content':
           </fieldset>
           <fieldset id="links"><legend>Links and social media</legend>
             <div class="grid2">
-              <label>Blog link<input name="blog_url" value="<?= e($c['blog_url']) ?>" maxlength="300" placeholder="https://www.realmarkrealty.in/blog"></label>
+              <label>Blog link (leave blank to hide "Blogs" in the footer)<input name="blog_url" value="<?= e($c['blog_url']) ?>" maxlength="300" placeholder="https://www.realmarkrealty.in/blog"></label>
               <label>Realmark main website<input name="main_site_url" value="<?= e($c['main_site_url']) ?>" maxlength="300"></label>
               <?php foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook (main)', 'facebook2' => 'Facebook (second)', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'x' => 'X (Twitter)'] as $k => $label): ?>
               <label><?= $label ?> page<input name="social[<?= $k ?>]" value="<?= e($c['social'][$k] ?? '') ?>" maxlength="300" placeholder="https://…"></label>

@@ -107,7 +107,7 @@ function render_footer(array $c, array $s, string $base = ''): void {
 <?php if ($c['main_site_url']): ?><a href="<?= e($c['main_site_url']) ?>" target="_blank" rel="noopener">Visit realmarkrealty.in</a><?php endif; ?></div>
 <div><strong>More</strong>
 <ul class="foot-links">
-<li><?php if ($c['blog_url']): ?><a href="<?= e($c['blog_url']) ?>" target="_blank" rel="noopener">Blogs</a><?php else: ?>Blogs <?= todo_tag($s, 'ADD BLOG LINK') ?><?php endif; ?></li>
+<?php if ($c['blog_url']): ?><li><a href="<?= e($c['blog_url']) ?>" target="_blank" rel="noopener">Blogs</a></li><?php endif; ?>
 <li><a href="/disclaimer.php">Disclaimer</a></li>
 <li><a href="/privacy-policy.php">Privacy policy</a></li>
 <li><a href="<?= e($c['main_site_url'] ?: 'https://www.realmarkrealty.in') ?>" target="_blank" rel="noopener">Realmark main website</a></li>
