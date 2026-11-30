@@ -1,8 +1,12 @@
-"""Turn the Claude Design artboard (tools/design-source.dc.html) into the static public/index.html.
+"""Turn the older Claude Design artboard into public/index.html.
 
-Run from the repo root:  python3 tools/build_html.py
-Only needed when the design is re-exported; normal edits can go straight into public/index.html.
+The live page is now maintained directly in public/index.html (the owner's
+later export). Running this script would replace that page with the older
+design, so it refuses unless REBUILD_OLD_DESIGN=1 is set.
 """
+import os, sys
+if os.environ.get("REBUILD_OLD_DESIGN") != "1":
+    sys.exit("public/index.html is the live page. Set REBUILD_OLD_DESIGN=1 to regenerate the older design.")
 import html, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

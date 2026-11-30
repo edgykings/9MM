@@ -32,6 +32,7 @@ function validate(b) {
       slot: SLOT_OPTIONS.includes(b.slot) ? b.slot : "Any time",
       consent: true,
       eventId: clean(b.event_id, 64),
+      source: b.source === "brochure" ? "brochure" : "",
       attribution,
     },
   };
