@@ -119,7 +119,12 @@ function render_footer(array $c, array $s, string $base = ''): void {
 <p class="rera">WBRERA Registration No.
 <?php if ($c['rera_number'] !== ''): ?><a href="https://rera.wb.gov.in/" target="_blank" rel="noopener"><?= e($c['rera_number']) ?></a> · available at <a href="https://rera.wb.gov.in/" target="_blank" rel="noopener">rera.wb.gov.in</a>
 <?php else: ?><?= todo_tag($s, 'ADD RERA REGISTRATION NUMBER') ?> · <a href="https://rera.wb.gov.in/" target="_blank" rel="noopener">rera.wb.gov.in</a><?php endif; ?></p>
+<?php if (trim($c['disclaimer']) !== ''): $dparts = preg_split('/\n\s*\n/', trim($c['disclaimer'])); ?>
+<div class="disc"><p><strong>Disclaimer:</strong> <?= e(array_shift($dparts)) ?></p><?php foreach ($dparts as $dp): ?><p><?= e(trim($dp)) ?></p><?php endforeach; ?></div>
+<?php else: ?>
 <p class="disc">All images are artist's impressions. Specifications, areas and amenities are indicative and subject to change. <a href="/disclaimer.php">Read the full disclaimer</a>.</p>
+<?php endif; ?>
+<p class="copy"><?= e($c['copyright'] ?? '') ?></p>
 </div></footer>
 <a href="<?= $base ?>#register" class="reg-float">Register interest</a>
 <?php
