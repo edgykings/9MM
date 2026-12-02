@@ -65,6 +65,7 @@ Open `https://<domain>/admin/`, enter the setup code from `config.php`, your ema
 | Images & files | Gallery (upload, caption, reorder, remove), walkthrough video (YouTube link), master plan, brochure PDF, each floor plan's image and areas |
 | Switches | Show prices; announcement banner; pause the enquiry form; mark a residence type sold out (also removes it from the form); show or hide the yellow reminders for missing content |
 | Ad tracking | Google Tag Manager ID, Meta Pixel ID, GA4 ID. A successful enquiry fires `lead_submitted` (GTM dataLayer) and `Lead` (Pixel) |
+| Activity log | Who changed what and when: every save (with before → after for each field), uploads, switches, tracking IDs, admins added or removed, sign-ins (including failed ones), lead CSV downloads and Farvision retries. Filter by person, area or date; download as CSV. Entries can't be edited or deleted from the panel. Stored in `private/data/site.sqlite` (table `audit`); passwords and the setup code are never logged |
 | Account | Change password, add or remove admins |
 
 Everything saves instantly and is live on the site on the next page load.

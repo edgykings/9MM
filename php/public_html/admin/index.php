@@ -4,6 +4,7 @@ define('PUBLIC_ROOT', dirname(__DIR__));
 require dirname(__DIR__) . '/boot.php';
 require PRIVATE_DIR . '/lib/auth.php';
 require PRIVATE_DIR . '/lib/media.php';
+require PRIVATE_DIR . '/lib/audit.php';
 require_once PRIVATE_DIR . '/templates/partials.php';
 
 header('X-Robots-Tag: noindex, nofollow');
@@ -41,6 +42,7 @@ if (!users()) {
         else {
             save_users([['email' => $email, 'hash' => password_hash($pw, PASSWORD_DEFAULT), 'created' => date('c')]]);
             attempt_login($email, $pw);
+            audit_log($email, 'Account', 'setup', 'Created the first admin account');
             flash('Admin account created. Welcome!');
             go('dashboard');
         }
@@ -72,7 +74,9 @@ if ($page === 'login') {
     $err = null;
     if ($isPost) {
         check_csrf();
-        $err = attempt_login(str_in('email', 120), (string)($_POST['password'] ?? ''));
+        $tried = strtolower(str_in('email', 120));
+        $err = attempt_login($tried, (string)($_POST['password'] ?? ''));
+        audit_log($tried, 'Sign-in', $err ? 'login_failed' : 'login', $err ? 'Failed sign-in: ' . $err : 'Signed in');
         if (!$err) go('dashboard');
     }
     layout('Sign in', function () use ($err) { ?>
@@ -88,16 +92,24 @@ if ($page === 'login') {
     <?php }, false);
     exit;
 }
-if ($page === 'logout' && $isPost) { check_csrf(); $_SESSION = []; session_destroy(); go('login'); }
+if ($page === 'logout' && $isPost) { check_csrf(); if ($u = current_user()) audit_log($u['email'], 'Sign-in', 'logout', 'Signed out'); $_SESSION = []; session_destroy(); go('login'); }
 
 $me = require_login();
-if ($isPost) check_csrf();
+if ($isPost) {
+    check_csrf();
+    // Activity log: remember the state before the action, log what changed once it has run.
+    $auditBefore = audit_snapshot();
+    $auditAction = preg_replace('/[^a-z_]/', '', (string)($_POST['action'] ?? ''));
+    register_shutdown_function(function () use ($me, $auditAction, $auditBefore) { audit_after_action($me['email'], $auditAction, $auditBefore); });
+}
 
 /* ---------------- CSV export ---------------- */
 [$where, $args] = lead_filters();
 if ($page === 'export') {
     $st = db()->prepare("SELECT * FROM leads $where ORDER BY id DESC");
     $st->execute($args);
+    $cnt = db()->prepare("SELECT COUNT(*) FROM leads $where"); $cnt->execute($args);
+    audit_log($me['email'], 'Leads', 'export', 'Downloaded the leads CSV (' . (int)$cnt->fetchColumn() . ' leads' . ($where ? ', filtered' : '') . ')');
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="9minnutes-leads-' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w');
@@ -108,6 +120,29 @@ if ($page === 'export') {
         // Stop spreadsheet formulas sneaking in through form fields.
         fputcsv($out, array_map(fn($c) => preg_match('/^[=+\-@\t\r]/', (string)$r[$c]) ? "'" . $r[$c] : $r[$c], $cols));
     }
+    exit;
+}
+
+/* ---------------- activity log ---------------- */
+function audit_filters(): array {
+    $w = []; $a = [];
+    if (!empty($_GET['who'])) { $w[] = 'actor = ?'; $a[] = (string)$_GET['who']; }
+    if (!empty($_GET['area'])) { $w[] = 'area = ?'; $a[] = (string)$_GET['area']; }
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['from'] ?? '')) { $w[] = 'at >= ?'; $a[] = $_GET['from'] . ' 00:00:00'; }
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['to'] ?? '')) { $w[] = 'at <= ?'; $a[] = $_GET['to'] . ' 23:59:59'; }
+    $q = trim((string)($_GET['q'] ?? ''));
+    if ($q !== '') { $w[] = '(summary LIKE ? OR details LIKE ?)'; array_push($a, "%$q%", "%$q%"); }
+    return [$w ? 'WHERE ' . implode(' AND ', $w) : '', $a];
+}
+if ($page === 'activityexport') {
+    [$aw, $aa] = audit_filters();
+    $st = audit_db()->prepare("SELECT * FROM audit $aw ORDER BY id DESC"); $st->execute($aa);
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="9minnutes-activity-log-' . date('Y-m-d') . '.csv"');
+    $out = fopen('php://output', 'w'); fwrite($out, "\xEF\xBB\xBF");
+    fputcsv($out, ['When', 'Who', 'Area', 'What changed', 'Details', 'IP address']);
+    $safe = fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : $v;
+    while ($r = $st->fetch()) fputcsv($out, array_map($safe, [$r['at'], $r['actor'], $r['area'], $r['summary'], implode(' | ', json_decode($r['details'] ?? '[]', true) ?: []), $r['ip']]));
     exit;
 }
 
@@ -732,6 +767,35 @@ case 'account':
     <?php });
     break;
 
+case 'activity':
+    [$aw, $aa] = audit_filters();
+    $per = 50; $n = max(1, (int)($_GET['n'] ?? 1));
+    $cnt = audit_db()->prepare("SELECT COUNT(*) FROM audit $aw"); $cnt->execute($aa); $total = (int)$cnt->fetchColumn();
+    $st = audit_db()->prepare("SELECT * FROM audit $aw ORDER BY id DESC LIMIT $per OFFSET " . (($n - 1) * $per)); $st->execute($aa); $rows = $st->fetchAll();
+    $who = audit_db()->query('SELECT DISTINCT actor FROM audit ORDER BY actor')->fetchAll(PDO::FETCH_COLUMN);
+    $qs = http_build_query(array_intersect_key($_GET, array_flip(['who', 'area', 'from', 'to', 'q'])));
+    layout('Activity log', function () use ($rows, $total, $n, $per, $who, $qs) { ?>
+        <div class="head-row"><h1>Activity log <span class="muted">(<?= $total ?>)</span></h1><a class="btn ghost" href="?p=activityexport&amp;<?= e($qs) ?>">Download CSV</a></div>
+        <p class="muted">Every change made in this admin panel: who made it and when, plus sign-ins and lead downloads. Entries can't be edited or deleted.</p>
+        <form method="get" class="filters"><input type="hidden" name="p" value="activity">
+          <label>Who<select name="who"><option value="">Everyone</option><?php foreach ($who as $w): ?><option <?= ($_GET['who'] ?? '') === $w ? 'selected' : '' ?>><?= e($w) ?></option><?php endforeach; ?></select></label>
+          <label>Area<select name="area"><option value="">All</option><?php foreach (['Content', 'Images & files', 'Switches', 'Ad tracking', 'Leads', 'Account', 'Sign-in'] as $ar): ?><option <?= ($_GET['area'] ?? '') === $ar ? 'selected' : '' ?>><?= e($ar) ?></option><?php endforeach; ?></select></label>
+          <label>Search<input name="q" value="<?= e($_GET['q'] ?? '') ?>" placeholder="e.g. phone, gallery"></label>
+          <label>From<input type="date" name="from" value="<?= e($_GET['from'] ?? '') ?>"></label>
+          <label>To<input type="date" name="to" value="<?= e($_GET['to'] ?? '') ?>"></label>
+          <button class="btn">Filter</button> <a href="?p=activity">Clear</a>
+        </form>
+        <?php if (!$rows): ?><section class="card"><p class="muted">Nothing logged yet<?= $qs ? ' for these filters' : '' ?>.</p></section><?php else: ?>
+        <table class="data log"><thead><tr><th>When</th><th>Who</th><th>Area</th><th>What changed</th></tr></thead><tbody>
+        <?php foreach ($rows as $r): $d = json_decode($r['details'] ?? '[]', true) ?: []; ?>
+          <tr class="<?= $r['action'] === 'login_failed' ? 'warn' : '' ?>"><td class="nowrap"><?= e(date('d M Y, g:i a', strtotime($r['at']))) ?></td><td><?= e($r['actor']) ?></td><td><span class="pill"><?= e($r['area']) ?></span></td>
+            <td><?= e($r['summary']) ?><?php if (count($d) > 1): ?><details><summary>Show all <?= count($d) ?> changes</summary><ul><?php foreach ($d as $line): ?><li><?= e($line) ?></li><?php endforeach; ?></ul></details><?php endif; ?></td></tr>
+        <?php endforeach; ?></tbody></table>
+        <?php $pages = (int)ceil($total / $per); if ($pages > 1): ?><p class="pager"><?php if ($n > 1): ?><a href="?p=activity&amp;<?= e($qs) ?>&amp;n=<?= $n - 1 ?>">‹ Newer</a><?php endif; ?> Page <?= $n ?> of <?= $pages ?> <?php if ($n < $pages): ?><a href="?p=activity&amp;<?= e($qs) ?>&amp;n=<?= $n + 1 ?>">Older ›</a><?php endif; ?></p><?php endif; ?>
+        <?php endif; ?>
+    <?php });
+    break;
+
 default: // dashboard
     $today = db()->prepare('SELECT COUNT(*) FROM leads WHERE created_at >= ?'); $today->execute([date('Y-m-d 00:00:00')]);
     $week = db()->prepare('SELECT COUNT(*) FROM leads WHERE created_at >= ?'); $week->execute([date('Y-m-d 00:00:00', strtotime('-6 days'))]);
@@ -766,7 +830,7 @@ function layout(string $title, callable $body, bool $nav = true): void {
 <body>
 <?php if ($nav): ?>
 <header class="bar"><a href="?p=dashboard" class="brand"><img src="/assets/logo-9minnutes.svg" alt="9 Minnutes"> <span>Admin</span></a>
-<nav><?php foreach (['dashboard' => 'Dashboard', 'leads' => 'Leads', 'content' => 'Content', 'media' => 'Images & files', 'switches' => 'Switches', 'tracking' => 'Ad tracking', 'account' => 'Account'] as $k => $v): ?><a href="?p=<?= $k ?>" <?= $page === $k || ($k === 'dashboard' && !in_array($page, ['leads', 'content', 'media', 'switches', 'tracking', 'account'], true)) ? 'aria-current="page"' : '' ?>><?= $v ?></a><?php endforeach; ?></nav>
+<nav><?php foreach (['dashboard' => 'Dashboard', 'leads' => 'Leads', 'content' => 'Content', 'media' => 'Images & files', 'switches' => 'Switches', 'tracking' => 'Ad tracking', 'activity' => 'Activity log', 'account' => 'Account'] as $k => $v): ?><a href="?p=<?= $k ?>" <?= $page === $k || ($k === 'dashboard' && !in_array($page, ['leads', 'content', 'media', 'switches', 'tracking', 'activity', 'account'], true)) ? 'aria-current="page"' : '' ?>><?= $v ?></a><?php endforeach; ?></nav>
 <div class="right"><a href="/" target="_blank" rel="noopener">View site</a>
 <form method="post" action="?p=logout" class="inline"><?= csrf_field() ?><button class="link">Sign out</button></form></div></header>
 <?php endif; ?>
