@@ -37,6 +37,7 @@ Copy `private/config.sample.php` to `private/config.php` and set:
 | `farvision_campaign` | `Website` (already set). **Before launch, check this Campaign exists in Farvision under Product 9 MINNUTES with exactly this spelling**; create it if not. `9MIN Test` was the test campaign |
 | `alert_email` | Optional. Pre-sales inbox that gets an email for every lead, e.g. `presales@realmarkrealty.com`. Subject starts with "ACTION NEEDED" if Farvision did not accept the lead |
 | `alert_from` | Optional. Sender address on the microsite domain, e.g. `no-reply@<domain>` (create it in cPanel → Email Accounts so mail isn't marked as spam) |
+| (thank-you email) | Visitors who give an email address get an automatic thank-you email, sent from `alert_from` (or `no-reply@<domain>` if blank) with replies going to the site email. Text is edited in admin → Content → Thank-you email; on/off in Switches. Max one per address per day. For it to reach inboxes, the domain needs SPF/DKIM set up in cPanel → Email Deliverability |
 | `setup_token` | 20+ random characters. Needed once, to create the first admin account. |
 
 PHP settings (cPanel → MultiPHP INI Editor): `upload_max_filesize = 100M` and `post_max_size = 110M`, so the teaser video (MP4, up to 80 MB) can be uploaded from the admin panel. PHP extensions needed: `pdo_sqlite`, `curl`, `gd`, `fileinfo`, `mbstring`.

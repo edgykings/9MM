@@ -71,6 +71,9 @@ function default_content(): array {
         // Realmark's disclaimer (wording as supplied, 30 Nov 2026): shown in full in the footer and on /disclaimer.php
         'disclaimer' => 'The photograph contained herein may be stock / standard photographs used for indicative purpose only to indicate the conceptual lifestyle. All designs, images, specification, dimensions, facilities and other details herein are purely indicative in nature and the intended recipient should note that these are to be treated as purely informative. Unless otherwise specifically indicated, it is not intended as an offer or solicitation for purchase or sale. Any reliance you place on such information is therefore strictly at your own risk. We disclaims all warranties, expressed or implied, including but not limited to, implied warranties of merchantability or fitness for any particular purpose.' . "\n\nTerms & Conditions Apply.",
         'copyright' => 'Copyright © Realmark 2026. All Rights Reserved.',
+        // Thank-you email to visitors who leave an email address. {name} {home} {site_phone} {site_email} are filled in.
+        'autoreply_subject' => 'Thank you for your interest in 9 Minnutes',
+        'autoreply_body' => "Dear {name},\n\nThank you for your interest in 9 Minnutes, Joka – 2, 3 & 4 BHK residences a 9-minute walk from Joka Metro.\n\nWe have received your details for: {home}.\nOur team will call you shortly to share prices, floor plans and current offers.\n\nIf you'd like to talk sooner, call or WhatsApp us on {site_phone}, or reply to {site_email}.\n\nWarm regards,\nTeam Realmark\nRealmark Realty Pvt. Ltd.",
         'site_credit' => 'Website developed by Realmark', // shown next to the copyright line (blank = hidden)
         'banner_text' => 'Registrations now open',
         'banner_link' => '#register',
@@ -113,6 +116,7 @@ function default_settings(): array {
         'show_prices' => false,
         'banner_on' => false,
         'form_paused' => false,
+        'autoreply_on' => true,     // send the thank-you email to visitors who leave an email address
         'reviews_on' => false,      // Customer reviews section (hidden until Realmark has review videos)
         'ai_labels' => false,       // "Artist's impression" tag on every image (off: one note in the gallery and footer instead)
         'show_todo_tags' => true,   // yellow [ADD]/[CONFIRM] tags for missing content

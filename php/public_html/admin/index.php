@@ -179,7 +179,7 @@ if ($isPost) {
                 foreach (['hero_eyebrow' => 120, 'hero_title' => 120, 'hero_subtitle' => 300, 'metro_note' => 300, 'three_sides_open' => 200,
                           'price_note' => 300, 'terrace_text' => 800, 'amenities_count' => 10, 'phone' => 30, 'email' => 120, 'whatsapp' => 20,
                           'site_address' => 200, 'map_query' => 200, 'developer_address' => 250, 'developer_phone' => 30,
-                          'rera_number' => 80, 'disclaimer' => 8000, 'copyright' => 160, 'site_credit' => 120, 'banner_text' => 160, 'banner_link' => 300,
+                          'rera_number' => 80, 'disclaimer' => 8000, 'copyright' => 160, 'site_credit' => 120, 'autoreply_subject' => 160, 'autoreply_body' => 4000, 'banner_text' => 160, 'banner_link' => 300,
                           'blog_url' => 300, 'main_site_url' => 300, 'privacy_text' => 30000] as $k => $max) {
                     $new[$k] = str_in($k, $max);
                 }
@@ -384,7 +384,7 @@ if ($isPost) {
                 $sold = [];
                 foreach (array_keys($GLOBALS['TIERS']) as $t) $sold[$t] = !empty($_POST['sold_out'][$t]);
                 save_settings(['show_prices' => !empty($_POST['show_prices']), 'banner_on' => !empty($_POST['banner_on']),
-                               'form_paused' => !empty($_POST['form_paused']), 'show_todo_tags' => !empty($_POST['show_todo_tags']), 'ai_labels' => !empty($_POST['ai_labels']), 'reviews_on' => !empty($_POST['reviews_on']), 'sold_out' => $sold]);
+                               'form_paused' => !empty($_POST['form_paused']), 'show_todo_tags' => !empty($_POST['show_todo_tags']), 'ai_labels' => !empty($_POST['ai_labels']), 'reviews_on' => !empty($_POST['reviews_on']), 'autoreply_on' => !empty($_POST['autoreply_on']), 'sold_out' => $sold]);
                 flash('Switches saved. The site has been updated.'); go('switches');
 
             case 'tracking':
@@ -535,6 +535,11 @@ case 'content':
               <label>Developer phone<input name="developer_phone" value="<?= e($c['developer_phone']) ?>" maxlength="30"></label>
             </div>
             <label>Developer address<input name="developer_address" value="<?= e($c['developer_address']) ?>" maxlength="250"></label>
+          </fieldset>
+          <fieldset id="autoreply"><legend>Thank-you email to visitors</legend>
+            <p class="muted">Sent when a visitor registers with an email address (turn it on or off in Switches). These words are filled in for each person: <code>{name}</code> first name, <code>{home}</code> home they chose, <code>{site_phone}</code>, <code>{site_email}</code>.</p>
+            <label>Subject<input name="autoreply_subject" value="<?= e($c['autoreply_subject']) ?>" maxlength="160"></label>
+            <label>Message<textarea name="autoreply_body" rows="12" maxlength="4000"><?= e($c['autoreply_body']) ?></textarea></label>
           </fieldset>
           <fieldset id="links"><legend>Links and social media</legend>
             <div class="grid2">
@@ -721,6 +726,7 @@ case 'switches':
           <label class="switch"><input type="checkbox" name="show_prices" value="1" <?= $s['show_prices'] ? 'checked' : '' ?>><span><strong>Show prices</strong><br><span class="muted">Shows the price on each residence card (set the prices under Content). Off: "Prices will be announced at launch".</span></span></label>
           <label class="switch"><input type="checkbox" name="banner_on" value="1" <?= $s['banner_on'] ? 'checked' : '' ?>><span><strong>Announcement banner</strong><br><span class="muted">A gold strip at the very top, e.g. for a launch offer. Text and link are under Content.</span></span></label>
           <label class="switch"><input type="checkbox" name="form_paused" value="1" <?= $s['form_paused'] ? 'checked' : '' ?>><span><strong>Pause the enquiry form</strong><br><span class="muted">Replaces the form with "Registrations are paused, please call us". Turn this off again before running ads.</span></span></label>
+          <label class="switch"><input type="checkbox" name="autoreply_on" value="1" <?= !empty($s['autoreply_on']) ? 'checked' : '' ?>><span><strong>Thank-you email to visitors</strong><br><span class="muted">Sent automatically when someone registers and gives an email address. Edit the text in Content → Thank-you email.</span></span></label>
           <label class="switch"><input type="checkbox" name="reviews_on" value="1" <?= !empty($s['reviews_on']) ? 'checked' : '' ?>><span><strong>Show the Customer reviews section</strong><br><span class="muted">Turn on once review videos are added in Images &amp; files → Customer reviews.</span></span></label>
           <label class="switch"><input type="checkbox" name="ai_labels" value="1" <?= !empty($s['ai_labels']) ? 'checked' : '' ?>><span><strong>"Artist's impression" tag on every image</strong><br><span class="muted">Off: images are clean, and one line under the gallery plus the footer disclaimer say all visuals are artist's impressions.</span></span></label>
           <label class="switch"><input type="checkbox" name="show_todo_tags" value="1" <?= $s['show_todo_tags'] ? 'checked' : '' ?>><span><strong>Show yellow reminders for missing content</strong><br><span class="muted">Turn off before launch: missing items are then simply hidden.</span></span></label>

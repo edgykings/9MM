@@ -92,3 +92,30 @@ function lead_alert(array $lead, int $id, bool $fvOk, string $fvMsg): void {
     if ($from !== '' && filter_var($from, FILTER_VALIDATE_EMAIL)) $headers .= "\r\nFrom: 9 Minnutes website <$from>";
     if (!@mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers)) error_log("[lead] #$id alert email not sent");
 }
+
+/** Thank-you email to the visitor (only when they left an email address). Never blocks the form. */
+function lead_autoreply(array $lead, int $id): void {
+    $to = trim((string)($lead['email'] ?? ''));
+    if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL) || !function_exists('mail')) return;
+    if (empty(settings()['autoreply_on'])) return;
+    // At most one thank-you per address per day, so the form can't be used to flood someone's inbox.
+    if (too_many('autoreply', strtolower($to), 1, 86400)) return;
+    note_attempt('autoreply', strtolower($to));
+    $c = content();
+    $from = trim((string)cfg('alert_from', ''));
+    if (!filter_var($from, FILTER_VALIDATE_EMAIL)) {
+        $host = preg_replace('/^www\./', '', strtolower((string)($_SERVER['HTTP_HOST'] ?? '')));
+        $host = preg_replace('/:\d+$/', '', $host);
+        if (!preg_match('/^[a-z0-9.-]+\.[a-z]{2,}$/', $host)) return; // no sensible sender: skip quietly
+        $from = "no-reply@$host";
+    }
+    $first = trim(explode(' ', (string)$lead['name'])[0] ?? '');
+    $fill = ['{name}' => $first !== '' ? $first : 'there', '{home}' => (string)($lead['bhk'] ?: 'a home at 9 Minnutes'),
+             '{site_phone}' => (string)$c['phone'], '{site_email}' => (string)$c['email']];
+    $one = fn($v) => trim(str_replace(["\r", "\n"], ' ', (string)$v));
+    $subject = $one(strtr((string)$c['autoreply_subject'], $fill)) ?: 'Thank you for your interest in 9 Minnutes';
+    $body = str_replace("\r\n", "\n", strtr((string)$c['autoreply_body'], $fill));
+    $replyTo = filter_var($c['email'], FILTER_VALIDATE_EMAIL) ? $c['email'] : $from;
+    $headers = "Content-Type: text/plain; charset=UTF-8\r\nFrom: =?UTF-8?B?" . base64_encode('9 Minnutes by Realmark') . "?= <$from>\r\nReply-To: $replyTo";
+    if (!@mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f' . $from)) error_log("[lead] #$id thank-you email not sent");
+}
