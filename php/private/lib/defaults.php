@@ -96,11 +96,10 @@ function default_content(): array {
             ['name' => 'Realmark Vista', 'location' => '', 'image' => 'assets/legacy/vista.jpg', 'thumb' => 'assets/legacy/vista-thumb.jpg'],
         ],
         'social' => [
-            'instagram' => 'https://www.instagram.com/realmarkkolkata/',
+            'instagram' => 'https://www.instagram.com/realmarkrealty/',
             'facebook'  => 'https://www.facebook.com/realmarkrealty/',
-            'facebook2' => 'https://www.facebook.com/realmarktm/',
             'linkedin'  => 'https://www.linkedin.com/company/realmark-reality/',
-            'youtube'   => 'https://www.youtube.com/@realmarkreality774',
+            'youtube'   => 'https://www.youtube.com/@realmarkkolkata',
             'x'         => 'https://x.com/realmark_realty',
         ],
         'blog_url' => '',
