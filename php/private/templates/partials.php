@@ -124,7 +124,7 @@ function render_footer(array $c, array $s, string $base = ''): void {
 <?php else: ?>
 <p class="disc">All images are artist's impressions. Specifications, areas and amenities are indicative and subject to change. <a href="/disclaimer.php">Read the full disclaimer</a>.</p>
 <?php endif; ?>
-<p class="copy"><?= e($c['copyright'] ?? '') ?></p>
+<p class="copy"><span><?= e($c['copyright'] ?? '') ?></span><?php if (!empty($c['site_credit'])): ?><span class="credit"><?= e($c['site_credit']) ?></span><?php endif; ?></p>
 </div></footer>
 <a href="<?= $base ?>#register" class="reg-float">Register interest</a>
 <?php

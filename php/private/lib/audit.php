@@ -55,7 +55,7 @@ function audit_label(string $path): string {
         'metro_note' => 'Metro note', 'three_sides_open' => '"Three sides open" line', 'price_note' => 'Price note', 'terrace_text' => 'Terrace text',
         'amenities_count' => 'Amenity count', 'phone' => 'Phone number', 'email' => 'Email address', 'whatsapp' => 'WhatsApp number',
         'site_address' => 'Site address', 'map_query' => 'Google Maps search', 'developer_address' => 'Realmark address', 'developer_phone' => 'Realmark phone',
-        'rera_number' => 'RERA number', 'disclaimer' => 'Disclaimer', 'privacy_text' => 'Privacy policy', 'copyright' => 'Copyright line',
+        'rera_number' => 'RERA number', 'disclaimer' => 'Disclaimer', 'privacy_text' => 'Privacy policy', 'copyright' => 'Copyright line', 'site_credit' => 'Website credit',
         'banner_text' => 'Top banner text', 'banner_link' => 'Top banner link', 'blog_url' => 'Blog link', 'main_site_url' => 'Main website link',
         'faq' => 'FAQ', 'homes' => 'Residences', 'gallery' => 'Gallery', 'plans' => 'Floor plans', 'legacy' => 'Brand Legacy', 'reviews' => 'Customer reviews',
         'near_images' => 'NEAR images', 'social' => 'Social links', 'masterplan' => 'Master plan image', 'masterplan_final' => 'Master plan marked final',

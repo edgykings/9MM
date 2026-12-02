@@ -179,7 +179,7 @@ if ($isPost) {
                 foreach (['hero_eyebrow' => 120, 'hero_title' => 120, 'hero_subtitle' => 300, 'metro_note' => 300, 'three_sides_open' => 200,
                           'price_note' => 300, 'terrace_text' => 800, 'amenities_count' => 10, 'phone' => 30, 'email' => 120, 'whatsapp' => 20,
                           'site_address' => 200, 'map_query' => 200, 'developer_address' => 250, 'developer_phone' => 30,
-                          'rera_number' => 80, 'disclaimer' => 8000, 'copyright' => 160, 'banner_text' => 160, 'banner_link' => 300,
+                          'rera_number' => 80, 'disclaimer' => 8000, 'copyright' => 160, 'site_credit' => 120, 'banner_text' => 160, 'banner_link' => 300,
                           'blog_url' => 300, 'main_site_url' => 300, 'privacy_text' => 30000] as $k => $max) {
                     $new[$k] = str_in($k, $max);
                 }
@@ -549,6 +549,7 @@ case 'content':
           <fieldset id="legal"><legend>Legal</legend>
             <label>WBRERA registration number (links to rera.wb.gov.in)<input name="rera_number" value="<?= e($c['rera_number']) ?>" maxlength="80" placeholder="WBRERA/P/…"></label>
             <label>Copyright line (bottom of every page)<input name="copyright" value="<?= e($c['copyright']) ?>" maxlength="160"></label>
+            <label>Website credit (next to the copyright; blank hides it)<input name="site_credit" value="<?= e($c['site_credit']) ?>" maxlength="120"></label>
             <label>Disclaimer (shown in full in the footer and on the Disclaimer page)<textarea name="disclaimer" rows="6" maxlength="8000"><?= e($c['disclaimer']) ?></textarea></label>
             <label>Privacy policy (shown on the Privacy policy page)<textarea name="privacy_text" rows="12" maxlength="30000"><?= e($c['privacy_text']) ?></textarea></label>
             <p class="muted">Formatting for both: leave a blank line between paragraphs, start a line with <code>## </code> for a heading and <code>- </code> for a bullet point.</p>

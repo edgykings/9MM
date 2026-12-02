@@ -71,6 +71,7 @@ function default_content(): array {
         // Realmark's disclaimer (wording as supplied, 30 Nov 2026): shown in full in the footer and on /disclaimer.php
         'disclaimer' => 'The photograph contained herein may be stock / standard photographs used for indicative purpose only to indicate the conceptual lifestyle. All designs, images, specification, dimensions, facilities and other details herein are purely indicative in nature and the intended recipient should note that these are to be treated as purely informative. Unless otherwise specifically indicated, it is not intended as an offer or solicitation for purchase or sale. Any reliance you place on such information is therefore strictly at your own risk. We disclaims all warranties, expressed or implied, including but not limited to, implied warranties of merchantability or fitness for any particular purpose.' . "\n\nTerms & Conditions Apply.",
         'copyright' => 'Copyright © Realmark 2026. All Rights Reserved.',
+        'site_credit' => 'Website developed by Realmark', // shown next to the copyright line (blank = hidden)
         'banner_text' => 'Registrations now open',
         'banner_link' => '#register',
 
